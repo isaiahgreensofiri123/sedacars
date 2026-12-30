@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEDAH Cars | Luxury &amp; Used Cars in Port Harcourt</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#07142e;
+    --navy:#0d2150;
+    --card:#0b1836;
+    --gold:#f7b32b;
+    --orange:#ef7b22;
+    --mist:#eaf0f8;
+    --white:#fff;
+    --muted:#9cb0d1;
+    --wa:#25d366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{background:var(--night);color:var(--white);font:400 17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+  h1,h2,h3,.brand{font-family:'Big Shoulders Display',Impact,sans-serif;line-height:.95;font-weight:900}
+  h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 15px Figtree,system-ui,sans-serif;padding:14px 22px;min-height:48px;border-radius:8px;border:2px solid transparent;text-decoration:none;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease}
+  .btn:active{transform:scale(.97)}
+  .gold{background:linear-gradient(180deg,#ffd166,var(--gold) 55%,var(--orange));color:var(--night);box-shadow:0 4px 0 #a24d0d,0 14px 28px rgba(239,123,34,.3)}
+  .wa{background:var(--wa);color:#052e16;box-shadow:0 8px 20px rgba(37,211,102,.25)}
+  .line{border-color:rgba(255,255,255,.35);color:var(--white);background:rgba(7,20,46,.6);backdrop-filter:blur(8px)}
+
+  header.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(7,20,46,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .brand{font-size:28px;color:var(--white);text-decoration:none}
+  .brand span{color:var(--gold)}
+  .top-right{display:flex;align-items:center;gap:10px}
+  .loc-pill{display:none;font-size:13px;font-weight:600;color:var(--gold);background:rgba(247,179,43,.12);border:1px solid rgba(247,179,43,.3);padding:6px 12px;border-radius:999px}
+  .top .btn{padding:10px 15px;min-height:40px;font-size:14px}
+  @media(min-width:680px){.loc-pill{display:inline-block}}
+
+  .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:110px 0 48px;overflow:hidden;background:radial-gradient(120% 80% at 70% 35%,#25468f 0%,var(--navy) 38%,var(--night) 75%)}
+  .hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;opacity:.42}
+  .hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,20,46,.55) 0%,rgba(7,20,46,.35) 35%,rgba(7,20,46,.94) 85%,var(--night) 100%)}
+  .hero-copy{position:relative;z-index:2;max-width:620px}
+  .hero-copy h1{font-size:clamp(3.3rem,11vw,6.8rem);margin-bottom:14px;text-shadow:0 6px 0 rgba(0,0,0,.28)}
+  .hero-copy p{font-size:clamp(16px,2.2vw,19px);color:#dbe5f5;margin-bottom:22px;max-width:48ch}
+  .hero-actions{display:flex;flex-direction:column;gap:12px}
+  @media(min-width:560px){.hero{align-items:center;padding:120px 0 80px}.hero-actions{flex-direction:row;flex-wrap:wrap}}
+  .hero-contacts{margin-top:20px;display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--muted)}
+  .hero-contacts a{color:var(--white);text-decoration:none;border-bottom:1px dotted rgba(255,255,255,.4)}
+
+  .showroom{padding:76px 0 96px;background:linear-gradient(180deg,var(--night),var(--navy) 45%,var(--night))}
+  .head-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
+  .head-row p{color:var(--muted);max-width:54ch;margin-top:8px}
+  .tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:var(--white);font:700 14px Figtree,sans-serif;cursor:pointer}
+  .tab.active{background:var(--gold);color:var(--night);border-color:var(--gold)}
+
+  .grid{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+  .card{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .22s ease,border-color .22s ease}
+  .card:hover{transform:translateY(-4px);border-color:rgba(247,179,43,.5)}
+  .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;cursor:pointer;background:#061026}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase}
+  .badge-lux{background:var(--gold);color:var(--night)}
+  .badge-used{background:rgba(7,20,46,.88);color:#fff;border:1px solid rgba(255,255,255,.28)}
+  .badge-360{position:absolute;bottom:10px;right:10px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(7,20,46,.85);color:var(--gold);border:1px solid rgba(247,179,43,.5)}
+  .card-body{padding:18px;display:flex;flex-direction:column;flex:1}
+  .card-meta{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:4px}
+  .card-title{font-size:1.95rem;margin-bottom:8px}
+  .card-sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+  .card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto}
+  .card-actions .btn{padding:11px 12px;min-height:44px;font-size:13px}
+
+  .about{background:var(--mist);color:var(--night);padding:76px 0}
+  .about-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:end}
+  @media(min-width:820px){.about-grid{grid-template-columns:1.1fr 1fr;gap:56px}}
+  .about p{font-size:18px;color:#1e293b}
+  .about p+p{margin-top:14px}
+
+  .how{background:var(--navy);padding:76px 0}
+  .how h2{margin-bottom:32px}
+  .steps{display:grid;grid-template-columns:1fr;gap:20px}
+  @media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--card);border-radius:14px;padding:24px;border-top:4px solid var(--gold)}
+  .step-num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--night);font:900 22px 'Big Shoulders Display',sans-serif;margin-bottom:12px}
+  .step h3{font-size:1.85rem;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  footer{text-align:center;padding:80px 20px calc(44px + env(safe-area-inset-bottom));background:radial-gradient(80% 90% at 50% 0,#1c3b80,var(--night) 72%)}
+  footer h2{margin-bottom:18px}
+  footer p{color:var(--muted);max-width:48ch;margin:0 auto 22px}
+  .contacts{display:flex;flex-direction:column;gap:8px;margin:24px 0 36px;font-size:16px}
+  .contacts a{color:var(--gold);text-decoration:none;font-weight:600}
+  .foot-brand{font-family:'Big Shoulders Display',sans-serif;font-size:clamp(4rem,17vw,12rem);font-weight:900;color:transparent;-webkit-text-stroke:2px var(--gold);line-height:.9}
+
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(3,8,20,.93);backdrop-filter:blur(12px);display:none;align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  @media(min-width:720px){.modal{align-items:center;padding:20px}}
+  .sheet{width:100%;max-width:860px;max-height:94svh;overflow-y:auto;background:linear-gradient(180deg,#12295e,#07132c 65%);border:1px solid rgba(247,179,43,.35);border-radius:22px 22px 0 0;padding:18px 20px calc(24px + env(safe-area-inset-bottom))}
+  @media(min-width:720px){.sheet{border-radius:22px;padding:24px 28px 28px}}
+  .handle{width:46px;height:5px;border-radius:999px;background:rgba(255,255,255,.28);margin:0 auto 12px}
+  .sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .sheet-head h3{font-size:clamp(2rem,5vw,2.9rem)}
+  .close{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer;flex-shrink:0}
+
+  .stage-wrap{position:relative;height:310px;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#2b509c 0%,#0b1938 62%,#040916 100%);touch-action:pan-y;cursor:grab;display:flex;align-items:center;justify-content:center;perspective:1100px;user-select:none}
+  @media(min-width:640px){.stage-wrap{height:390px}}
+  .stage-wrap:active{cursor:grabbing}
+  .turntable-ring{position:absolute;bottom:22px;width:86%;height:62px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(247,179,43,.28) 0%,rgba(13,33,80,.92) 60%,rgba(0,0,0,.95) 100%);border:2px solid rgba(247,179,43,.75);box-shadow:0 0 38px rgba(247,179,43,.38),inset 0 0 22px rgba(255,255,255,.22);transform-origin:center;transition:transform .12s linear}
+  .car-photo-rig{position:relative;z-index:2;width:88%;max-width:560px;aspect-ratio:16/10;transform-style:preserve-3d;transition:transform .12s linear}
+  .car-photo-rig img{width:100%;height:100%;object-fit:cover;border-radius:12px;box-shadow:0 24px 48px rgba(0,0,0,.72);pointer-events:none}
+  .stage-tag{position:absolute;top:12px;left:12px;z-index:3;background:rgba(7,20,46,.85);color:var(--gold);border:1px solid rgba(247,179,43,.45);padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;pointer-events:none}
+  .stage-hint{position:absolute;bottom:8px;z-index:3;font-size:12px;color:rgba(255,255,255,.78);pointer-events:none}
+
+  .cam-bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+  .cam-btn{flex:1 1 auto;min-width:74px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:600 13px Figtree,sans-serif;cursor:pointer}
+  .cam-btn.active{background:var(--gold);color:var(--night);border-color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">SEDAH<span>CARS</span></a>
+  <div class="top-right">
+    <span class="loc-pill">Port Harcourt, Nigeria</span>
+    <a class="btn wa" href="https://wa.me/2347083334855?text=Hello%20SEDAH%20Cars%2C%20I%20would%20like%20to%20DM%20about%20a%20car." target="_blank" rel="noopener">DM WhatsApp</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-scrim"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Your next car is coming round.</h1>
+      <p>Port Harcourt auto concierge. Browse luxury and used cars immediately, inspect any real vehicle on the rotating showroom stand, and DM us straight on WhatsApp.</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#showroom" onclick="filterCars('all')">Show Cars Now</a>
+        <a class="btn line" href="#showroom" onclick="filterCars('luxury')">Luxury Cars</a>
+        <a class="btn line" href="#showroom" onclick="filterCars('used')">Used Cars</a>
+      </div>
+      <div class="hero-contacts">
+        <span>WhatsApp: <a href="https://wa.me/2347083334855" target="_blank" rel="noopener">07083334855</a></span>
+        <span>Email: <a href="mailto:esedaheruchi@gmail.com">esedaheruchi@gmail.com</a></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="showroom" id="showroom">
+  <div class="wrap">
+    <div class="head-row">
+      <div>
+        <h2>Showroom Lineup</h2>
+        <p>Tap any car to place that real vehicle on the rotating showroom stand and switch between Front, Side, and Rear angles.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-filter="all">All Cars</button>
+      <button class="tab" data-filter="luxury">Luxury Cars</button>
+      <button class="tab" data-filter="used">Used Cars</button>
+    </div>
+
+    <div class="grid" id="carGrid"></div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <h2>A Port Harcourt car brand for people ready to buy.</h2>
+    <div>
+      <p>SEDAH Cars partners with trusted car companies so you have one place to ask—whether you want brand-new luxury or clean used vehicles.</p>
+      <p>Tap DM on any car to message <strong>07083334855</strong> directly on WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>Buying starts with a DM.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Pick a car</h3>
+        <p>Switch between Luxury and Used cars and inspect any vehicle on the showroom stand.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>DM on WhatsApp</h3>
+        <p>Your message goes straight to <strong>07083334855</strong> with the car you selected.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Buy with confidence</h3>
+        <p>We confirm availability with our partner companies and guide your purchase.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2>Have a car in mind?</h2>
+    <p>Send a direct WhatsApp DM or email us and we will source the vehicle for you.</p>
+    <a class="btn wa" href="https://wa.me/2347083334855?text=Hello%20SEDAH%20Cars%2C%20I%20have%20a%20car%20in%20mind." target="_blank" rel="noopener">Send WhatsApp DM</a>
+    <div class="contacts">
+      <a href="tel:+2347083334855">07083334855</a>
+      <a href="mailto:esedaheruchi@gmail.com">esedaheruchi@gmail.com</a>
+    </div>
+    <div class="foot-brand">SEDAH</div>
+    <p style="margin-top:16px;font-size:14px;">SEDAH Cars, Port Harcourt, Nigeria</p>
+  </div>
+</footer>
+
+<div class="modal" id="standModal" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="handle"></div>
+    <div class="sheet-head">
+      <div>
+        <div class="card-meta" id="modalMeta"></div>
+        <h3 id="modalTitle">Vehicle</h3>
+      </div>
+      <button class="close" id="closeModal" aria-label="Close stand">&times;</button>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap">
+      <span class="stage-tag" id="stageAngle">Front • 0°</span>
+      <div class="car-photo-rig" id="carRig">
+        <img id="standImg" src="" alt="">
+      </div>
+      <div class="turntable-ring" id="standRing"></div>
+      <span class="stage-hint">Swipe or drag left/right to rotate the stand</span>
+    </div>
+
+    <div class="cam-bar">
+      <button class="cam-btn active" data-view="front">Front</button>
+      <button class="cam-btn" data-view="side">Side</button>
+      <button class="cam-btn" data-view="rear">Rear</button>
+      <button class="cam-btn" id="autoBtn">Auto-Spin: On</button>
+    </div>
+
+    <a class="btn wa" id="modalWa" href="#" target="_blank" rel="noopener" style="width:100%;">DM on WhatsApp About This Car</a>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = "2347083334855";
+const waLink = (name, type) =>
+  `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hello SEDAH Cars, I am interested in the ${name} (${type}).`)}`;
+
+const CARS = [
+  {id:"s580",name:"Mercedes-Benz S580",category:"luxury",year:"2024",body:"Executive Sedan",front:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=85"},
+  {id:"rr-auto",name:"Range Rover Autobiography",category:"luxury",year:"2024",body:"Luxury SUV",front:"https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?auto=format&fit=crop&w=1200&q=85"},
+  {id:"urus",name:"Lamborghini Urus",category:"luxury",year:"2024",body:"Super SUV",front:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=85"},
+  {id:"911",name:"Porsche 911 Turbo S",category:"luxury",year:"2024",body:"Sports Coupe",front:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85"},
+  {id:"ghost",name:"Rolls-Royce Ghost",category:"luxury",year:"2024",body:"Ultra-Luxury Sedan",front:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=1200&q=85"},
+  {id:"g63",name:"Mercedes-AMG G63",category:"luxury",year:"2025",body:"Off-Road Luxury SUV",front:"https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=1200&q=85"},
+  {id:"bentley",name:"Bentley Continental GT",category:"luxury",year:"2024",body:"Grand Tourer",front:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=85"},
+  {id:"bmw7",name:"BMW 760i xDrive",category:"luxury",year:"2024",body:"Luxury Sedan",front:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85"},
+
+  {id:"rx350",name:"Lexus RX 350",category:"used",year:"2019",body:"Foreign Used SUV",front:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85"},
+  {id:"camry",name:"Toyota Camry XSE",category:"used",year:"2020",body:"Foreign Used Sedan",front:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1200&q=85"},
+  {id:"m4",name:"BMW M4 Competition",category:"used",year:"2021",body:"Verified Used Coupe",front:"https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=85"},
+  {id:"f150",name:"Ford F-150 Lariat",category:"used",year:"2020",body:"Foreign Used Pickup",front:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=85"},
+  {id:"gle450",name:"Mercedes-Benz GLE 450",category:"used",year:"2021",body:"Foreign Used SUV",front:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=85"},
+  {id:"highlander",name:"Toyota Highlander XLE",category:"used",year:"2020",body:"Verified Used SUV",front:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85",side:"https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=85",rear:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=85"}
+];
+
+const grid = document.getElementById("carGrid");
+
+function filterCars(filter){
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.filter === filter));
+  const list = filter === "all" ? CARS : CARS.filter(c => c.category === filter);
+  grid.innerHTML = list.map(c => `
+    <article class="card">
+      <div class="thumb" onclick="openStand('${c.id}')">
+        <img src="${c.front}" alt="${c.name}" loading="lazy">
+        <span class="badge ${c.category === 'luxury' ? 'badge-lux' : 'badge-used'}">${c.category === 'luxury' ? 'Luxury' : 'Used'}</span>
+        <span class="badge-360">360° Stand</span>
+      </div>
+      <div class="card-body">
+        <div class="card-meta">${c.year} • ${c.body}</div>
+        <h3 class="card-title">${c.name}</h3>
+        <p class="card-sub">Port Harcourt Concierge • Front, Side &amp; Rear views</p>
+        <div class="card-actions">
+          <button class="btn line" onclick="openStand('${c.id}')">360° View</button>
+          <a class="btn wa" href="${waLink(c.name, c.category)}" target="_blank" rel="noopener">DM WhatsApp</a>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => filterCars(t.dataset.filter)));
+filterCars("all");
+
+const modal = document.getElementById("standModal");
+const stageWrap = document.getElementById("stageWrap");
+const carRig = document.getElementById("carRig");
+const standImg = document.getElementById("standImg");
+const standRing = document.getElementById("standRing");
+const stageAngle = document.getElementById("stageAngle");
+const autoBtn = document.getElementById("autoBtn");
+
+let activeCar = null;
+let deg = 0;
+let autoSpin = true;
+let dragging = false;
+let lastX = 0;
+let raf = null;
+
+function setActiveViewButton(view){
+  document.querySelectorAll(".cam-btn[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+}
+
+function renderStand(){
+  if(!activeCar) return;
+  const norm = ((deg % 360) + 360) % 360;
+  let view = "front", label = "Front", src = activeCar.front;
+  if(norm >= 60 && norm < 150){ view = "side"; label = "Side"; src = activeCar.side; }
+  else if(norm >= 150 && norm < 245){ view = "rear"; label = "Rear"; src = activeCar.rear; }
+  else if(norm >= 245 && norm < 315){ view = "side"; label = "Side"; src = activeCar.side; }
+
+  if(standImg.getAttribute("src") !== src){
+    standImg.src = src;
+    standImg.alt = `${activeCar.name} ${label} view`;
+  }
+  const tilt = Math.sin((norm * Math.PI) / 180) * 18;
+  const scale = 0.96 + Math.cos((norm * Math.PI) / 180) * 0.04;
+  carRig.style.transform = `rotateY(${tilt}deg) scale(${scale})`;
+  standRing.style.transform = `rotate(${norm}deg)`;
+  stageAngle.textContent = `${label} • ${Math.round(norm)}°`;
+  setActiveViewButton(view);
+}
+
+function loop(){
+  if(!modal.classList.contains("open")) return;
+  if(autoSpin && !dragging){
+    deg = (deg + 0.55) % 360;
+    renderStand();
+  }
+  raf = requestAnimationFrame(loop);
+}
+
+window.openStand = (id) => {
+  activeCar = CARS.find(c => c.id === id);
+  if(!activeCar) return;
+  document.getElementById("modalMeta").textContent = `${activeCar.year} • ${activeCar.category.toUpperCase()} • ${activeCar.body}`;
+  document.getElementById("modalTitle").textContent = activeCar.name;
+  document.getElementById("modalWa").href = waLink(activeCar.name, activeCar.category);
+  deg = 0;
+  autoSpin = true;
+  autoBtn.textContent = "Auto-Spin: On";
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  renderStand();
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(loop);
+};
+
+function closeStand(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  cancelAnimationFrame(raf);
+}
+document.getElementById("closeModal").addEventListener("click", closeStand);
+modal.addEventListener("click", e => { if(e.target === modal) closeStand(); });
+
+stageWrap.addEventListener("pointerdown", e => {
+  dragging = true;
+  lastX = e.clientX;
+  stageWrap.setPointerCapture(e.pointerId);
+});
+stageWrap.addEventListener("pointermove", e => {
+  if(!dragging) return;
+  deg += (e.clientX - lastX) * 0.75;
+  lastX = e.clientX;
+  renderStand();
+});
+["pointerup","pointercancel"].forEach(ev => stageWrap.addEventListener(ev, () => dragging = false));
+
+document.querySelectorAll(".cam-btn[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    autoSpin = false;
+    autoBtn.textContent = "Auto-Spin: Off";
+    if(btn.dataset.view === "front") deg = 0;
+    if(btn.dataset.view === "side") deg = 90;
+    if(btn.dataset.view === "rear") deg = 180;
+    renderStand();
+  });
+});
+
+autoBtn.addEventListener("click", () => {
+  autoSpin = !autoSpin;
+  autoBtn.textContent = autoSpin ? "Auto-Spin: On" : "Auto-Spin: Off";
+  if(autoSpin){ cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+});
+</script>
+</body>
+</html>
